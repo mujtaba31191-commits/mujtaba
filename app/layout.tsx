@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'Mujtaba Amin — Software Engineer & AI/ML Expert',
+  description: 'Portfolio of Mujtaba Amin, a software engineer, IT expert, and AI & machine learning specialist.',
   generator: 'v0.app',
   icons: {
     icon: [
