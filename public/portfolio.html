@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mujtaba Amin — Software Engineer & AI/ML Expert</title>
+<meta name="description" content="Portfolio of Mujtaba Amin, a software engineer, IT expert, and AI & machine learning specialist." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f3ea;
+    --fg: #16150f;
+    --muted: #6b675c;
+    --line: #d9d3c5;
+    --accent: #d91f1f;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Geist", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--serif); font-size: 24px; }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav a { font-size: 14px; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--fg); }
+
+  .hero { padding: 96px 0 72px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3a9d5d; box-shadow: 0 0 0 4px #3a9d5d22; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .98; letter-spacing: -.02em; margin: 28px 0 32px; text-wrap: balance; }
+  h1 em { color: var(--accent); }
+  .hero-top { display: flex; flex-direction: column; align-items: center; text-align: center; color: #16160f; font-family: inherit; }
+  .portrait { display: block; width: 120px; height: 150px; border-radius: 70px; object-fit: cover; object-position: center 35%; border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); margin-bottom: 28px; }
+  .hero-top h1 { margin: 20px auto 40px; max-width: 900px; }
+  .hero-foot { flex-direction: column; align-items: center !important; text-align: center; gap: 24px !important; }
+  @media (min-width: 768px) { .portrait { width: 140px; height: 175px; } }
+  .hero-foot { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; }
+  .hero-foot p { max-width: 480px; color: var(--muted); font-size: 17px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--fg); color: var(--bg); padding: 14px 22px; border-radius: 999px; font-size: 15px; transition: background .2s; }
+  .btn:hover { background: var(--accent); }
+
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 52px); line-height: 1; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px; gap: 16px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1; }
+
+  .projects { list-style: none; }
+  .project { border-top: 1px solid var(--line); }
+  .project:last-child { border-bottom: 1px solid var(--line); }
+  .project a { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; padding: 28px 0; transition: padding .3s; }
+  .project a:hover { padding-left: 12px; }
+  .project .num { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .project h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.1; transition: color .2s; }
+  .project a:hover h3 { color: var(--accent); }
+  .project .desc { color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 580px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tag { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; color: var(--muted); }
+  .arrow { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; transition: all .25s; }
+  .project a:hover .arrow { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(-45deg); }
+
+  .services { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .service { background: var(--bg); padding: 32px 28px; }
+  .service h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 14px 0 8px; }
+  .service p { color: var(--muted); font-size: 15px; }
+
+  .about { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  .about-text p { font-size: 19px; margin-bottom: 18px; }
+  .about-text p + p { color: var(--muted); font-size: 16px; }
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .skills h4 { margin-bottom: 10px; }
+  .skills ul { list-style: none; font-size: 15px; }
+  .skills li { padding: 4px 0; }
+
+  .timeline { list-style: none; }
+  .timeline li { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .role { display: block; font-size: 20px; font-weight: 500; }
+  .company { display: block; color: var(--accent); font-size: 15px; margin-top: 2px; }
+  .job-desc { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 640px; }
+
+  .contact { text-align: center; padding: 112px 0; }
+  .contact h2 { font-size: clamp(44px, 8vw, 96px); margin: 20px 0 36px; text-wrap: balance; }
+  .contact h2 em { color: var(--accent); }
+  .email { font-family: var(--serif); font-size: clamp(24px, 4vw, 40px); border-bottom: 1px solid var(--fg); padding-bottom: 4px; transition: color .2s, border-color .2s; word-break: break-all; }
+  .email:hover { color: var(--accent); border-color: var(--accent); }
+  .socials { display: flex; justify-content: center; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+  .socials a { font-size: 14px; color: var(--muted); }
+  .socials a:hover { color: var(--fg); }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (min-width: 768px) {
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1.3fr 1fr; gap: 80px; }
+    .timeline li { grid-template-columns: 180px 1fr; align-items: baseline; gap: 24px; padding: 32px 0; }
+  }
+  @media (max-width: 600px) {
+    nav ul { gap: 14px; }
+    nav li.hide-sm { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .project a { grid-template-columns: 1fr auto; }
+    .project .num { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Mujtaba Amin, home">Mujtaba Amin</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li class="hide-sm"><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="hide-sm"><a href="#experience">Experience</a></li>
+        <li class="hide-sm"><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="hero-top">
+      <img class="portrait" src="./img/mujtaba.jpeg" alt="Portrait of Mujtaba Amin in a navy suit and tie" width="800" height="800" />
+      <span class="mono status"><span class="dot" aria-hidden="true"></span>Open to projects &amp; collaborations</span>
+      <h1>Software engineer building <em>intelligent</em> systems with AI &amp; ML.</h1>
+    </div>
+    <div class="hero-foot">
+      <p>I'm Mujtaba Amin — a software engineer, IT expert, and AI/ML specialist. I build modern websites with HTML, CSS, JavaScript and PHP, and turn data into insight with Python, analytics and machine learning.</p>
+      <a href="#work" class="btn">See selected work <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10+</b><span class="mono">Years experience</span></div>
+      <div class="stat"><b>40+</b><span class="mono">Projects shipped</span></div>
+      <div class="stat"><b>15+</b><span class="mono">ML models in production</span></div>
+      <div class="stat"><b>99.9%</b><span class="mono">System uptime</span></div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-title">Selected work</h2>
+        <span class="mono">Recent projects</span>
+      </div>
+      <ul class="projects">
+        <li class="project"><a href="#">
+          <span class="num">01</span>
+          <div>
+            <h3>Multi-Agent Mission: Divide, Delegate, Deliver</h3>
+            <p class="desc">Explored how multiple specialized AI agents collaborate on a complex workflow, splitting tasks, delegating to the right agent and combining results into one reliable output. Built on PangeaX.</p>
+            <div class="tags"><span class="tag">Multi-agent systems</span><span class="tag">AI orchestration</span><span class="tag">Python</span><span class="tag">LLMs</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">02</span>
+          <div>
+            <h3>Build-a-Bot Challenge: The Support Agent Stress Test</h3>
+            <p class="desc">Built an AI customer support agent and stress-tested it against tricky, edge-case and adversarial conversations to measure accuracy, safety and reliability. Built on PangeaX.</p>
+            <div class="tags"><span class="tag">AI agents</span><span class="tag">Prompt engineering</span><span class="tag">Testing &amp; evaluation</span><span class="tag">Chatbots</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">03</span>
+          <div>
+            <h3>SQL Fraud Signal: Trace the Suspicious Transactions</h3>
+            <p class="desc">Wrote SQL queries to analyze transaction data, detect anomalies and trace patterns that signal fraudulent activity. Built on PangeaX.</p>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">Fraud detection</span><span class="tag">Data analytics</span><span class="tag">Anomaly detection</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">04</span>
+          <div>
+            <h3>The Agentic E-Commerce Operator</h3>
+            <p class="desc">Designed an autonomous AI agent that runs e-commerce operations, handling product lookups, orders, inventory checks and customer requests through tool calls and multi-step reasoning. Built on PangeaX.</p>
+            <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Tool calling</span><span class="tag">E-commerce</span><span class="tag">Workflow automation</span><span class="tag">Python</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">05</span>
+          <div>
+            <h3>RAG Retrieval Rescue: Find the Right Evidence</h3>
+            <p class="desc">Diagnosed and improved a retrieval-augmented generation pipeline, tuning chunking, embeddings and ranking so the model retrieves the right evidence and gives grounded, accurate answers. Built on PangeaX.</p>
+            <div class="tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Vector search</span><span class="tag">LLMs</span><span class="tag">Python</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">06</span>
+          <div>
+            <h3>AI customer support assistant</h3>
+            <p class="desc">LLM-powered assistant with retrieval-augmented generation over company docs, resolving 60% of tickets automatically.</p>
+            <div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Python</span><span class="tag">Next.js</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">07</span>
+          <div>
+            <h3>Sales analytics dashboard</h3>
+            <p class="desc">Cleaned and analyzed two years of sales data in Python, surfacing trends and KPIs in an interactive dashboard for decision makers.</p>
+            <div class="tags"><span class="tag">Data analytics</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Data viz</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">08</span>
+          <div>
+            <h3>E-commerce web application</h3>
+            <p class="desc">Responsive online store with product catalog, cart, user accounts and an admin panel, built from scratch.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li class="project"><a href="#">
+          <span class="num">09</span>
+          <div>
+            <h3>Customer churn prediction model</h3>
+            <p class="desc">Machine learning model that predicts which customers are likely to leave, helping the team target retention efforts.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Machine learning</span></div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="services-title">What I do</h2></div>
+      <div class="services">
+        <div class="service">
+          <span class="mono">01</span>
+          <h3>Web Development</h3>
+          <p>Fast, responsive websites and web apps built with HTML, CSS, JavaScript and PHP, from landing pages to full dynamic platforms.</p>
+        </div>
+        <div class="service">
+          <span class="mono">02</span>
+          <h3>Python &amp; AI / ML</h3>
+          <p>Python automation, scripting and machine learning models that solve real problems and plug into your products.</p>
+        </div>
+        <div class="service">
+          <span class="mono">03</span>
+          <h3>Data Analytics</h3>
+          <p>Cleaning, analyzing and visualizing data to uncover trends, build reports and support smarter decisions.</p>
+        </div>
+        <div class="service">
+          <span class="mono">04</span>
+          <h3>IT Solutions</h3>
+          <p>System setup, troubleshooting, networking and technical support to keep your business running smoothly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="about-text">
+        <h2 id="about-title" style="margin-bottom:28px">About</h2>
+        <p>I bridge the gap between solid software engineering and cutting-edge AI — turning data and ideas into products that work reliably at scale.</p>
+        <p>My background spans full-stack development, IT infrastructure, and applied machine learning. I enjoy taking a problem from a rough idea to a production-ready system, and I care deeply about performance, security, and code that teams can build on.</p>
+      </div>
+      <div class="skills">
+        <div>
+          <h4 class="mono">Web Development</h4>
+          <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP &amp; MySQL</li></ul>
+        </div>
+        <div>
+          <h4 class="mono">Python</h4>
+          <ul><li>Core Python</li><li>Automation &amp; scripting</li><li>APIs &amp; backends</li><li>scikit-learn</li></ul>
+        </div>
+        <div>
+          <h4 class="mono">Data Analytics</h4>
+          <ul><li>Pandas &amp; NumPy</li><li>Data cleaning</li><li>Visualization</li><li>SQL queries</li></ul>
+        </div>
+        <div>
+          <h4 class="mono">AI &amp; IT</h4>
+          <ul><li>Machine learning</li><li>AI integrations</li><li>Networking</li><li>Tech support</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="exp-title">Experience</h2></div>
+      <ol class="timeline">
+        <li>
+          <span class="mono">Present</span>
+          <div>
+            <span class="role">AI &amp; Programming Specialist — Scenario-based projects</span>
+            <span class="company">PangeaX</span>
+            <p class="job-desc">Solve real-world, scenario-based programming challenges, including multi-agent AI workflows, an agentic e-commerce operator, RAG retrieval tuning, support-agent stress testing and SQL-based fraud detection.</p>
+            <div class="tags"><span class="tag">Multi-agent AI</span><span class="tag">AI agents</span><span class="tag">Prompt engineering</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Data analysis</span><span class="tag">Problem solving</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="mono">Recent</span>
+          <div>
+            <span class="role">AI Trainer — Hertz Project</span>
+            <span class="company">Handshake AI</span>
+            <p class="job-desc">Helped train and evaluate large language models by writing and reviewing prompts, grading model responses for accuracy and reasoning, and producing high-quality data used to make AI systems more reliable.</p>
+            <div class="tags"><span class="tag">LLM evaluation</span><span class="tag">Prompt engineering</span><span class="tag">RLHF</span><span class="tag">Data annotation</span><span class="tag">Python</span><span class="tag">Code review</span><span class="tag">Fact-checking</span><span class="tag">Quality assurance</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="mono">2018 — Present</span>
+          <div>
+            <span class="role">Technical Instructor</span>
+            <span class="company">Education Department</span>
+            <p class="job-desc">Teach computer science and IT courses, design hands-on lab sessions and curriculum, and mentor students in programming, web development and practical computing skills.</p>
+            <div class="tags"><span class="tag">Teaching &amp; mentoring</span><span class="tag">Curriculum design</span><span class="tag">Programming fundamentals</span><span class="tag">HTML/CSS/JavaScript</span><span class="tag">Python</span><span class="tag">MS Office</span><span class="tag">Computer labs</span><span class="tag">Public speaking</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="mono">2018 — Present</span>
+          <div>
+            <span class="role">Freelance Developer &amp; Consultant</span>
+            <span class="company">Part-time projects</span>
+            <p class="job-desc">Deliver websites, web applications, data analysis and AI/ML solutions for clients alongside my teaching role, from requirements and design through to deployment and support.</p>
+            <div class="tags"><span class="tag">PHP &amp; MySQL</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Data analytics</span><span class="tag">Machine learning</span><span class="tag">Responsive design</span><span class="tag">Client communication</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="mono">2017 — 2018</span>
+          <div>
+            <span class="role">Data Analyst</span>
+            <span class="company">Intelenet Global Services</span>
+            <p class="job-desc">Collected, cleaned and analyzed operational and customer data to track performance, spot trends and deliver clear reports to management.</p>
+            <div class="tags"><span class="tag">Data analysis</span><span class="tag">Advanced Excel</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Data cleaning</span><span class="tag">Reporting &amp; dashboards</span><span class="tag">Data visualization</span><span class="tag">KPI tracking</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="mono">2017 — 2018</span>
+          <div>
+            <span class="role">Desktop Support Engineer</span>
+            <span class="company">Rooman Technologies</span>
+            <p class="job-desc">Installed, configured and maintained desktops, laptops and networks, and resolved hardware, software and connectivity issues for end users.</p>
+            <div class="tags"><span class="tag">Windows OS</span><span class="tag">Hardware troubleshooting</span><span class="tag">Networking (LAN/WAN)</span><span class="tag">TCP/IP &amp; DNS</span><span class="tag">Active Directory</span><span class="tag">MS Office &amp; Outlook</span><span class="tag">Printer setup</span><span class="tag">Help desk &amp; ticketing</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="edu-title">Education</h2></div>
+      <ol class="timeline">
+        <li>
+          <span class="mono">Postgraduate</span>
+          <div>
+            <span class="role">M.Tech — Computer Science &amp; Engineering</span>
+            <span class="company">Master of Technology</span>
+            <p class="job-desc">Advanced study in computer science, covering machine learning, data analytics, advanced algorithms and software systems, with a research focus on applied AI.</p>
+            <div class="tags"><span class="tag">Machine learning</span><span class="tag">Advanced algorithms</span><span class="tag">Data mining</span><span class="tag">Research</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="mono">Undergraduate</span>
+          <div>
+            <span class="role">B.Tech — Computer Science &amp; Engineering</span>
+            <span class="company">Bachelor of Technology</span>
+            <p class="job-desc">Foundations in programming, data structures, databases, operating systems, computer networks and web technologies.</p>
+            <div class="tags"><span class="tag">Data structures</span><span class="tag">DBMS</span><span class="tag">Operating systems</span><span class="tag">Computer networks</span><span class="tag">Web technologies</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <span class="mono">Get in touch</span>
+      <h2 id="contact-title">Let&apos;s build something <em>smart.</em></h2>
+      <a class="email" href="mailto:hello@mujtabaamin.dev">hello@mujtabaamin.dev</a>
+      <div class="socials">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://kaggle.com" target="_blank" rel="noopener">Kaggle ↗</a>
+        <a href="https://x.com" target="_blank" rel="noopener">X / Twitter ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Mujtaba Amin</span>
+    <a href="#top" class="mono">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
